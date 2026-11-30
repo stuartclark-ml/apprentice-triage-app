@@ -83,8 +83,8 @@ Stop the database with `docker compose down` (data kept) or `docker compose down
 ## Evidence
 
 - **No applicant postcode stored.** After a run, a byte-level search of all three checkpoint tables for the postcode returns 0, 0, 0; the same search for an employer name returns matches, so the search works.
-- **Traces:** <!-- add LangSmith shared trace links: one approved run, one rejected run, one plain ending --> (not yet added)
-- **Video (3 minutes):** <!-- add link on release --> (not yet added)
+- **Trace (model call only):** [Gemini call from an approved run: the prompt and six facts per vacancy, no postcode](https://smith.langchain.com/public/49980904-fa5b-49c1-b9c6-d7a459e00968/r/01a20ca8-c196-7e43-b312-db413349762b)
+- **Video:** [Apprenticeship Navigator demonstration](https://youtu.be/zuvmYRW1N7s)
 - **Tests:** 73 unit tests (`uv run pytest`), plus mypy and ruff, run in continuous integration on every pull request.
 
 ## Decision record
