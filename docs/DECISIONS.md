@@ -127,7 +127,7 @@ for unsupported wording) that flags issues to the adviser, scored against
 the recorded rejection reasons; skip review for fixed wording; and
 checkpoint clean-up.
 
-## 6. Release scope (decision, 11–16 November 2026)
+## 5. Release scope (decision, 11–16 November 2026)
 
 **Context.** The release date, 20 November, is fixed. A reviewer must be
 able to run the navigator and judge it quickly. Search results carry no
@@ -195,7 +195,7 @@ a fixed take-down date.
 
 <!-- Append to docs/DECISIONS.md. Match the heading style and numbering of your existing sections 1–6. -->
 
-## 7. The web page boundary
+## 6. The web page boundary
 
 **Decision.** The web page talks to a FastAPI service through two endpoints (`POST /runs`, `POST /runs/{run_id}/decision`). The server holds every key, the database and the workflow; the page receives only the allow-listed applicant view.
 
@@ -208,7 +208,7 @@ a fixed take-down date.
 
 **Trade-off.** No sign-in and no record of which adviser approved. Acceptable for a demonstration on one computer; a real service needs both, because the identity of the person who approved model output is part of accountability.
 
-## 8. The enquiry letter builder
+## 7. The enquiry letter builder
 
 **Decision.** Each vacancy card offers an enquiry letter built entirely by code from the card's facts. No model is involved.
 
@@ -222,7 +222,7 @@ a fixed take-down date.
 
 **Trade-off.** The browser joins the chosen phrases with commas and "and". That small joining rule is not covered by the Python tests; every phrase it joins is. Repetition such as "meet the advert's requirement of … and meet the advert's requirement of …" is accepted for this release.
 
-9. Cost
+## 8. Cost
 
 Per run: one Gemini call (Gemini 3.5 Flash-Lite), plus free public services (vacancy search, journey planner, postcode lookup).
 
