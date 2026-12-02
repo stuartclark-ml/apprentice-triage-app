@@ -22,17 +22,15 @@ The model writes one paragraph. Everything that carries risk is ordinary, tested
 
 ## Architecture
 
-<!-- Check the order of the requirements step against src/apprenticeship_navigator/agents/graph.py before publishing -->
-
 ```mermaid
 flowchart TD
     A["Adviser enters postcode<br/>(web page or command line)"] --> B["Postcode lookup<br/>area name and rounded coordinates only"]
     B -->|"postcode discarded"| C["Vacancy search<br/>Find an apprenticeship"]
     C --> D["Journey planning<br/>Transport for London"]
-    D --> E{"Routing on journey feasibility"}
+    D --> G["Requirements from full adverts<br/>(code only)"]
+    G --> E{"Routing on journey feasibility"}
     E -->|"nothing reachable"| F["Plain ending, no model"]
-    E -->|"feasible or marginal"| G["Requirements from full adverts<br/>(code only)"]
-    G --> H["Gemini explanation<br/>six allow-listed facts"]
+    E -->|"feasible or marginal"| H["Gemini explanation<br/>six allow-listed facts"]
     H --> I[["Pause: careers adviser<br/>approves or rejects"]]
     I -->|"approve"| J["Explanation released"]
     I -->|"reject"| K["Fixed wording; results kept"]
@@ -89,8 +87,7 @@ Stop the database with `docker compose down` (data kept) or `docker compose down
 
 ## Decision record
 
-<!-- replace with the real path of the decision record -->
-See [the decision record](docs/) for: why form fields replaced chat, London-only coverage, data minimisation, the human review pause, why area deprivation is not used in routing, release scope, and cost.
+See [the decision record](docs/DECISIONS.md) for: why form fields replaced chat, London-only coverage, data minimisation, the human review pause, release scope, the web page boundary, the enquiry letter, and cost.
 
 ## Known limits
 
